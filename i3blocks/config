@@ -1,0 +1,72 @@
+# i3blocks config - minimal clean version with icons, spacing, and theme
+separator=true
+separator_block_width=20
+markup=none
+
+[kbdd_layout]
+label=  
+color=#89b4fa
+command=echo EN  # Replace with kbdd_layout.sh if needed
+interval=persist
+
+[bluetooth]
+label=  
+color=#94e2d5
+command=~/.config/i3blocks/scripts/bluetooth_status.sh
+interval=1
+
+[battery]
+color=#f9e2af
+command=~/.config/i3blocks/scripts/battery_status.sh
+interval=1
+
+[volume]
+label=  
+color=#cba6f7
+command=pamixer --get-volume-human
+interval=1
+signal=10
+
+[cpu_usage]
+label=  
+color=#89b4fa
+command=top -bn1 | awk '/Cpu\(s\)/ {print 100-$8"%"}'
+interval=10
+
+[memory]
+label=  
+color=#89b4fa
+command=free -h | awk '/Mem:/ { print $3"/"$2 }'
+interval=10
+
+[disk]
+label=  
+color=#89b4fa
+command=df -h / | awk 'NR==2 {print $3"/"$2}'
+interval=60
+
+# [update]
+# label=  
+# color=#a6e3a1
+# command=checkupdates | wc -l | awk '{print $1" updates"}'
+# interval=1800
+
+[iface]
+label=  
+color=#89dceb
+command=iwgetid -r
+interval=1
+
+[time]
+color=#ffffff
+command=date '+%a %b %d, %Y | %I:%M:%S %p'
+interval=1
+min_width=Mon Jan 31, 2024 | 00:00:00 PM
+
+
+[archlogo]
+label=  
+color=#1793d1
+interval=once
+min_width=aaa
+command=echo ""
